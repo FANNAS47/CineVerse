@@ -1,0 +1,439 @@
+/* =========================================
+   CineVerse Design System & Custom CSS
+   ========================================= */
+
+/* ---------- 1. Color Variables & Themes ---------- */
+:root {
+    /* Light Theme (Default) */
+    --bg-color: #f8f9fa;
+    --surface-color: #ffffff;
+    --text-primary: #111111;
+    --text-secondary: #6c757d;
+    --border-color: #e9ecef;
+    --accent-color: #e50914; /* Netflix-like Red */
+    --accent-hover: #b80710;
+    --navbar-bg: rgba(255, 255, 255, 0.95);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 25px rgba(0, 0, 0, 0.15);
+    --skeleton-bg: #e0e0e0;
+    --skeleton-shine: #f5f5f5;
+  }
+  
+  /* Dark Theme overrides */
+  [data-theme="dark"] {
+    --bg-color: #0f1014;
+    --surface-color: #1a1c23;
+    --text-primary: #f8f9fa;
+    --text-secondary: #a0aab5;
+    --border-color: #2a2d36;
+    --accent-color: #e50914;
+    --accent-hover: #ff1a25;
+    --navbar-bg: rgba(15, 16, 20, 0.95);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 10px 30px rgba(229, 9, 20, 0.15);
+    --skeleton-bg: #2a2d36;
+    --skeleton-shine: #3a3d46;
+  }
+  
+  /* ---------- 2. Global Styles ---------- */
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+  }
+  
+  .text-accent { color: var(--accent-color) !important; }
+  .text-muted-custom { color: var(--text-secondary) !important; }
+  
+  /* ---------- 3. Navbar ---------- */
+  .app-navbar {
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+  }
+  
+  .app-navbar .navbar-brand {
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .app-navbar .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+  .app-navbar .nav-link:hover { color: var(--accent-color); }
+  
+  .btn-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .btn-icon:hover {
+    background-color: var(--border-color);
+  }
+  
+  /* ---------- 4. Hero Section ---------- */
+  .app-hero {
+    padding: 6rem 0;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--border-color);
+    text-align: center;
+  }
+  
+  .hero-tagline {
+    background-color: rgba(229, 9, 20, 0.1);
+    color: var(--accent-color);
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  
+  .hero-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+  
+  .hero-description {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .hero-input {
+    max-width: 350px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+  }
+  .hero-input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+  }
+  
+  /* ---------- 5. Buttons ---------- */
+  .btn-primary-action {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 1.5rem;
+    transition: all 0.2s ease;
+  }
+  .btn-primary-action:hover {
+    background-color: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+  
+  .btn-outline-action {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.6rem 2rem;
+    transition: all 0.2s ease;
+  }
+  .btn-outline-action:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+  }
+  
+  /* ---------- 6. Filters & Sorting ---------- */
+  .section-heading {
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+  
+  .form-select {
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .form-select:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 0.25rem rgba(229, 9, 20, 0.25);
+  }
+  
+  /* ---------- 7. Movie Cards ---------- */
+  .movie-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .movie-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+  }
+  
+  .movie-poster-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 2 / 3;
+  }
+  
+  .movie-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  
+  .movie-card:hover .movie-poster {
+    transform: scale(1.05);
+  }
+  
+  .movie-rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(0, 0, 0, 0.8);
+    color: #ffc107;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
+  }
+  
+  .movie-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  
+  .movie-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .movie-meta {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+  
+  /* ---------- 8. Skeleton Loader ---------- */
+  .skeleton-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0;
+    overflow: hidden;
+  }
+  
+  .skeleton-img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    background-color: var(--skeleton-bg);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .skeleton-text {
+    height: 20px;
+    background-color: var(--skeleton-bg);
+    border-radius: 4px;
+    margin: 10px 15px;
+  }
+  .skeleton-short { width: 50%; }
+  
+  /* Shimmer Animation */
+  .skeleton-img::after, .skeleton-text::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(
+      90deg, 
+      rgba(255, 255, 255, 0) 0%, 
+      rgba(255, 255, 255, 0.05) 20%, 
+      rgba(255, 255, 255, 0.1) 60%, 
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+  
+  /* ---------- 9. Modal ---------- */
+  .app-modal-content {
+    background-color: var(--surface-color);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  
+  .app-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    padding: 10px;
+    filter: invert(1);
+    opacity: 1;
+  }
+  
+  .modal-backdrop.show {
+    opacity: 0.8;
+    backdrop-filter: blur(5px);
+  }
+  
+  /* ---------- 10. Utility ---------- */
+  .empty-icon {
+    font-size: 4rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+  }
+  
+  /* تطبيق الوضع الليلي على شريط التنبيهات */
+  .app-alert-bar {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.8rem 0;
+    font-weight: 600;
+    z-index: 1050;
+    position: relative;
+  }
+
+  /* ---------- 11. Watchlist Drawer & Tabs ---------- */
+#watchlist-items-container .movie-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 10px;
+  gap: 15px;
+  margin-bottom: 10px;
+  cursor: default;
+}
+#watchlist-items-container .movie-card:hover {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+#watchlist-items-container .movie-poster {
+  width: 60px;
+  height: 90px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.watchlist-info { flex-grow: 1; }
+.watchlist-info h6 { margin: 0; font-weight: 700; font-size: 1rem; }
+.watchlist-info small { color: var(--text-secondary); }
+
+/* Tabs inside Modal */
+.nav-tabs {
+  border-bottom: 1px solid var(--border-color);
+}
+.nav-tabs .nav-link {
+  color: var(--text-secondary);
+  border: none;
+  font-weight: 600;
+}
+.nav-tabs .nav-link:hover { color: var(--text-primary); }
+.nav-tabs .nav-link.active {
+  color: var(--accent-color);
+  background: transparent;
+  border-bottom: 3px solid var(--accent-color);
+}
+
+
+/* ---------- 11. Watchlist Drawer Fixes ---------- */
+#watchlist-drawer {
+    width: 350px !important; /* تحديد عرض القائمة الجانبية عشان متبقاش عريضة أوي */
+  }
+  
+  #watchlist-items-container .movie-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px;
+    gap: 12px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-color);
+    height: auto; /* إلغاء الطول الكبير بتاع كروت الأفلام الرئيسية */
+    cursor: default;
+  }
+  
+  #watchlist-items-container .movie-card:hover {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+    border-color: var(--text-secondary);
+  }
+  
+  /* تصغير حجم صورة الفيلم جوه القائمة */
+  #watchlist-items-container .movie-poster {
+    width: 50px !important;
+    height: 75px !important;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+  
+  .watchlist-info {
+    flex-grow: 1;
+    min-width: 0; /* عشان النص الطويل ميبوظش الشكل */
+  }
+  
+  .watchlist-info h6 {
+    margin: 0 0 4px 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* لو اسم الفيلم طويل بيحط 3 نقط */
+  }
+  
+  .watchlist-info small {
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+  }

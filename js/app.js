@@ -2,13 +2,13 @@
    CineVerse Application Logic
    ========================================= */
 
-// 1. State Management (متغيرات التحكم)
+// 1. State Management
 let currentMovies = [...MOVIES_DATA]; 
-let displayedMoviesCount = 6; // هنعرض 6 في الأول
+let displayedMoviesCount = 6; // Number of movies to show initially
 let watchlist = JSON.parse(localStorage.getItem('cineverse_watchlist')) || [];
-const MAX_WATCHLIST_LIMIT = 10; // الحد الأقصى للشراء/المفضلة (الأمان)
+const MAX_WATCHLIST_LIMIT = 10; // Maximum number of movies allowed in watchlist
 
-// 2. DOM Elements (الوصول لعناصر HTML)
+// 2. DOM Elements
 const movieGrid = document.getElementById('main-movie-grid');
 const skeletonLoader = document.getElementById('skeleton-loader');
 const emptyResults = document.getElementById('empty-results');
@@ -71,10 +71,10 @@ function showToast(message) {
     setTimeout(() => toastEl.remove(), 3000);
 }
 
-// 6. Render Movies (توليد كروت الأفلام)
+// 6. Render Movies (Generate Cards)
 function renderMovies(isLoadMore = false) {
     if (!isLoadMore) {
-        // محاكاة شاشة التحميل الوهمية
+        // Simulate loading state
         movieGrid.innerHTML = '';
         skeletonLoader.classList.remove('d-none');
         emptyResults.classList.add('d-none');
@@ -83,29 +83,10 @@ function renderMovies(isLoadMore = false) {
         setTimeout(() => {
             skeletonLoader.classList.add('d-none');
             displayMovieCards();
-        }, 800); // تأخير 800ms
+        }, 800); 
     } else {
         displayMovieCards();
     }
-}
-
-// دالة رسم جدول الأفلام
-function renderMoviesTable() {
-    const tableBody = document.getElementById('movies-table-body');
-    if (!tableBody) return;
-
-    tableBody.innerHTML = MOVIES_DATA.map(movie => `
-        <tr>
-            <td>${movie.id}</td>
-            <td class="fw-bold">${movie.title}</td>
-            <td class="text-uppercase">${movie.genre}</td>
-            <td>${movie.year}</td>
-            <td><i class="bi bi-star-fill text-warning"></i> ${movie.rating}</td>
-            <td>
-                <button class="btn btn-sm btn-outline-action" onclick="openMovieModal(${movie.id})">View</button>
-            </td>
-        </tr>
-    `).join('');
 }
 
 function displayMovieCards() {
@@ -135,7 +116,7 @@ function displayMovieCards() {
         </div>
     `).join('');
 
-    // إظهار أو إخفاء زر Load More
+    // Show/Hide Load More button based on remaining items
     if (displayedMoviesCount >= currentMovies.length) {
         loadMoreBtn.classList.add('d-none');
     } else {
@@ -148,10 +129,10 @@ function applyFilters() {
     const genre = genreFilter.value;
     const sort = sortSelect.value;
 
-    // تصفية
+    // Filtering
     currentMovies = MOVIES_DATA.filter(movie => genre === 'all' || movie.genre === genre);
 
-    // ترتيب
+    // Sorting
     if (sort === 'rating-desc') {
         currentMovies.sort((a, b) => b.rating - a.rating);
     } else if (sort === 'year-desc') {
@@ -159,10 +140,10 @@ function applyFilters() {
     } else if (sort === 'title-asc') {
         currentMovies.sort((a, b) => a.title.localeCompare(b.title));
     } else {
-        currentMovies.sort((a, b) => a.id - b.id); // الترتيب الافتراضي
+        currentMovies.sort((a, b) => a.id - b.id); // Default sort by ID
     }
 
-    displayedMoviesCount = 6; // إعادة تعيين العداد
+    displayedMoviesCount = 6; // Reset count
     renderMovies(false);
 }
 
@@ -174,7 +155,7 @@ loadMoreBtn.addEventListener('click', () => {
     renderMovies(true);
 });
 
-// 8. Movie Modal (نافذة التفاصيل)
+// 8. Movie Modal Details
 function openMovieModal(movieId) {
     const movie = MOVIES_DATA.find(m => m.id === movieId);
     if (!movie) return;
@@ -238,16 +219,19 @@ function openMovieModal(movieId) {
     modal.show();
 }
 
-// 9. Watchlist Security & Logic (المفضلة والأمان)
+// 9. Watchlist Logic & Limits
 function toggleWatchlist(movieId) {
     const index = watchlist.indexOf(movieId);
     
     if (index > -1) {
+        // Remove from watchlist
         watchlist.splice(index, 1);
         showToast("Removed from Watchlist");
     } else {
+        // Add to watchlist (check limit)
         if (watchlist.length >= MAX_WATCHLIST_LIMIT) {
-            showAlert(`You can only save up to ${MAX_WATCHLIST_LIMIT} movies in your Watchlist. Please remove one first.`, 4000);
+            showAlert(`You can only save up to ${MAX_WATCHLIST_LIMIT} movies. Please remove one first.`, 4000);
+            return; 
         }
         watchlist.push(movieId);
         showToast("Added to Watchlist");
@@ -255,15 +239,19 @@ function toggleWatchlist(movieId) {
 
     localStorage.setItem('cineverse_watchlist', JSON.stringify(watchlist));
     updateWatchlistBadge();
-    renderWatchlist(); // تحديث القائمة الجانبية
+    renderWatchlist(); 
     
-    // تحديث النافذة المفتوحة لو المستخدم ضاف من جواها
-    if (document.getElementById('movie-details-modal').classList.contains('show')) {
+    // Refresh modal if open to update button state
+    if (movieModalEl.classList.contains('show')) {
         openMovieModal(movieId);
     }
 }
 
-// دالة جديدة لرسم قائمة المفضلة
+function updateWatchlistBadge() {
+    watchlistCountEl.textContent = watchlist.length;
+}
+
+// Render Watchlist Side Drawer
 function renderWatchlist() {
     if (watchlist.length === 0) {
         watchlistContainer.innerHTML = `
@@ -275,7 +263,6 @@ function renderWatchlist() {
         return;
     }
 
-    // جلب بيانات الأفلام اللي في المفضلة
     const savedMovies = MOVIES_DATA.filter(m => watchlist.includes(m.id));
 
     watchlistContainer.innerHTML = savedMovies.map(movie => `
@@ -292,19 +279,33 @@ function renderWatchlist() {
     `).join('');
 }
 
-function updateWatchlistBadge() {
-    watchlistCountEl.textContent = watchlist.length;
-    watchlistCountEl.classList.add('bg-danger'); // تأكيد اللون الأحمر
+// 10. Render Catalog Table
+function renderMoviesTable() {
+    const tableBody = document.getElementById('movies-table-body');
+    if (!tableBody) return;
+
+    tableBody.innerHTML = MOVIES_DATA.map(movie => `
+        <tr>
+            <td>${movie.id}</td>
+            <td class="fw-bold">${movie.title}</td>
+            <td class="text-uppercase">${movie.genre}</td>
+            <td>${movie.year}</td>
+            <td><i class="bi bi-star-fill text-warning"></i> ${movie.rating}</td>
+            <td>
+                <button class="btn btn-sm btn-outline-action" onclick="openMovieModal(${movie.id})">View</button>
+            </td>
+        </tr>
+    `).join('');
 }
 
-// 10. App Initialization (تشغيل التطبيق)
+// 11. App Initialization
 function initApp() {
     initTheme();
     updateWatchlistBadge();
     renderWatchlist();
-    renderMovies(false); // أول تحميل
+    renderMovies(false);
     renderMoviesTable();
 }
 
-// تشغيل التطبيق لما الصفحة تحمل
+// Run App when DOM is loaded
 document.addEventListener('DOMContentLoaded', initApp);

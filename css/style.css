@@ -19,7 +19,7 @@
     --skeleton-shine: #f5f5f5;
   }
   
-  /* Dark Theme overrides */
+  /* Dark Theme Overrides */
   [data-theme="dark"] {
     --bg-color: #0f1014;
     --surface-color: #1a1c23;
@@ -85,6 +85,18 @@
   }
   .btn-icon:hover {
     background-color: var(--border-color);
+  }
+  
+  /* Watchlist button specific fix */
+  #watchlist-toggle-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    overflow: visible !important;
+  }
+  #watchlist-toggle-btn .badge {
+    font-size: 0.6rem;
+    padding: 0.25em 0.4em;
   }
   
   /* ---------- 4. Hero Section ---------- */
@@ -278,6 +290,8 @@
     background-color: var(--skeleton-bg);
     border-radius: 4px;
     margin: 10px 15px;
+    position: relative;
+    overflow: hidden;
   }
   .skeleton-short { width: 50%; }
   
@@ -287,13 +301,7 @@
     position: absolute;
     top: 0; right: 0; bottom: 0; left: 0;
     transform: translateX(-100%);
-    background-image: linear-gradient(
-      90deg, 
-      rgba(255, 255, 255, 0) 0%, 
-      rgba(255, 255, 255, 0.05) 20%, 
-      rgba(255, 255, 255, 0.1) 60%, 
-      rgba(255, 255, 255, 0) 100%
-    );
+    background-image: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0.1) 60%, rgba(255, 255, 255, 0) 100%);
     animation: shimmer 2s infinite;
   }
   
@@ -327,68 +335,13 @@
     backdrop-filter: blur(5px);
   }
   
-  /* ---------- 10. Utility ---------- */
-  .empty-icon {
-    font-size: 4rem;
-    color: var(--text-secondary);
-    opacity: 0.5;
-  }
+  .nav-tabs { border-bottom: 1px solid var(--border-color); }
+  .nav-tabs .nav-link { color: var(--text-secondary); border: none; font-weight: 600; }
+  .nav-tabs .nav-link:hover { color: var(--text-primary); }
+  .nav-tabs .nav-link.active { color: var(--accent-color); background: transparent; border-bottom: 3px solid var(--accent-color); }
   
-  /* تطبيق الوضع الليلي على شريط التنبيهات */
-  .app-alert-bar {
-    background-color: var(--accent-color);
-    color: white;
-    padding: 0.8rem 0;
-    font-weight: 600;
-    z-index: 1050;
-    position: relative;
-  }
-
-  /* ---------- 11. Watchlist Drawer & Tabs ---------- */
-#watchlist-items-container .movie-card {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 10px;
-  gap: 15px;
-  margin-bottom: 10px;
-  cursor: default;
-}
-#watchlist-items-container .movie-card:hover {
-  transform: translateY(0);
-  box-shadow: var(--shadow-sm);
-}
-#watchlist-items-container .movie-poster {
-  width: 60px;
-  height: 90px;
-  border-radius: 6px;
-  object-fit: cover;
-}
-.watchlist-info { flex-grow: 1; }
-.watchlist-info h6 { margin: 0; font-weight: 700; font-size: 1rem; }
-.watchlist-info small { color: var(--text-secondary); }
-
-/* Tabs inside Modal */
-.nav-tabs {
-  border-bottom: 1px solid var(--border-color);
-}
-.nav-tabs .nav-link {
-  color: var(--text-secondary);
-  border: none;
-  font-weight: 600;
-}
-.nav-tabs .nav-link:hover { color: var(--text-primary); }
-.nav-tabs .nav-link.active {
-  color: var(--accent-color);
-  background: transparent;
-  border-bottom: 3px solid var(--accent-color);
-}
-
-
-/* ---------- 11. Watchlist Drawer Fixes ---------- */
-#watchlist-drawer {
-    width: 350px !important; /* تحديد عرض القائمة الجانبية عشان متبقاش عريضة أوي */
-  }
+  /* ---------- 10. Watchlist Drawer ---------- */
+  #watchlist-drawer { width: 350px !important; }
   
   #watchlist-items-container .movie-card {
     display: flex;
@@ -400,7 +353,7 @@
     border-radius: 8px;
     border: 1px solid var(--border-color);
     background-color: var(--bg-color);
-    height: auto; /* إلغاء الطول الكبير بتاع كروت الأفلام الرئيسية */
+    height: auto;
     cursor: default;
   }
   
@@ -410,7 +363,6 @@
     border-color: var(--text-secondary);
   }
   
-  /* تصغير حجم صورة الفيلم جوه القائمة */
   #watchlist-items-container .movie-poster {
     width: 50px !important;
     height: 75px !important;
@@ -419,21 +371,18 @@
     flex-shrink: 0;
   }
   
-  .watchlist-info {
-    flex-grow: 1;
-    min-width: 0; /* عشان النص الطويل ميبوظش الشكل */
-  }
+  .watchlist-info { flex-grow: 1; min-width: 0; }
+  .watchlist-info h6 { margin: 0 0 4px 0; font-weight: 700; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .watchlist-info small { color: var(--text-secondary); font-size: 0.75rem; }
   
-  .watchlist-info h6 {
-    margin: 0 0 4px 0;
-    font-weight: 700;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis; /* لو اسم الفيلم طويل بيحط 3 نقط */
-  }
+  /* ---------- 11. Utilities ---------- */
+  .empty-icon { font-size: 4rem; color: var(--text-secondary); opacity: 0.5; }
   
-  .watchlist-info small {
-    color: var(--text-secondary);
-    font-size: 0.75rem;
+  .app-alert-bar {
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.8rem 0;
+    font-weight: 600;
+    z-index: 1050;
+    position: relative;
   }

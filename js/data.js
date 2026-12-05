@@ -1,5 +1,5 @@
 /* =========================================
-   Movie Database
+   Movie Database Array
    ========================================= */
    const MOVIES_DATA = [
     {
